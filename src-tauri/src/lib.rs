@@ -416,12 +416,51 @@ fn get_platform() -> String {
     std::env::consts::OS.to_string()
 }
 
+/// Install the backend bundled with this build into the tools dir.
+///
+/// Builds that ship `nscb_rust` as a resource (the Linux AppImage when
+/// `src-tauri/resources/` holds the binary) overwrite any downloaded copy on
+/// every launch, so the app always runs the backend it was built with. The
+/// tools dir lives in the temp dir, which some systems clear on reboot.
+fn install_bundled_backend(app: &tauri::AppHandle) -> Result<(), String> {
+    let name = nscb_binary_name();
+    let Ok(bundled) = app
+        .path()
+        .resolve(name, tauri::path::BaseDirectory::Resource)
+    else {
+        return Ok(());
+    };
+    if !bundled.exists() {
+        return Ok(());
+    }
+
+    let tools_dir = app_tools_dir(app)?;
+    let staging = tools_dir.join(format!("{name}.bundled"));
+    std::fs::copy(&bundled, &staging)
+        .map_err(|e| format!("Failed to copy bundled backend: {e}"))?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(&staging, std::fs::Permissions::from_mode(0o755)).ok();
+    }
+    // Rename over the old binary so a copy that is still running is not truncated.
+    std::fs::rename(&staging, tools_dir.join(name))
+        .map_err(|e| format!("Failed to install bundled backend: {e}"))?;
+    save_setting(app.clone(), "backendVersion".to_string(), "bundled".to_string())
+}
+
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_shell::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_opener::init())
+        .setup(|app| {
+            if let Err(e) = install_bundled_backend(app.handle()) {
+                eprintln!("{e}");
+            }
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![
             import_keys,
             import_nscb_binary,

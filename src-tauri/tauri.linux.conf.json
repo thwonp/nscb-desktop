@@ -1,0 +1,7 @@
+{
+  "bundle": {
+    "resources": {
+      "resources/nscb_rust-linux-amd64": "nscb_rust-linux-amd64"
+    }
+  }
+}

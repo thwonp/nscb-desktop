@@ -10,6 +10,9 @@ src-tauri/gen/
 # Tools directory — binaries and keys are imported at runtime, never committed
 tools/
 
+# Backend bundled into Linux builds; copied in at build time (see tauri.linux.conf.json)
+src-tauri/resources/
+
 # Claude Code local settings
 .claude/
 
