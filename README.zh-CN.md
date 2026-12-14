@@ -4,7 +4,7 @@
 
 用于 Nintendo Switch 游戏文件操作的现代桌面图形界面：压缩、解压、合并、转换、拆分、重打包、重命名与校验（NSP、XCI、NSZ、XCZ、NCZ）。
 
-基于 Tauri v2 + React + Vite 构建，后端由 [nscb_rust](https://github.com/cxfcxf/nscb_rust) 驱动。
+基于 Tauri v2 + React + Vite 构建，后端由 [nscb_rust](https://github.com/thwonp/nscb_rust) 驱动。
 
 ## 功能特性
 

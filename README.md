@@ -4,7 +4,9 @@
 
 Modern desktop GUI for Nintendo Switch game file operations: compress, decompress, merge, convert, split, repack, rename, and verify (NSP, XCI, NSZ, XCZ, NCZ).
 
-Built with Tauri v2 + React + Vite. Powered by [nscb_rust](https://github.com/cxfcxf/nscb_rust).
+Built with Tauri v2 + React + Vite. Powered by [nscb_rust](https://github.com/thwonp/nscb_rust).
+
+> Maintained fork of [cxfcxf/nscb-desktop](https://github.com/cxfcxf/nscb-desktop), which is no longer updated. Releases here include fixes still waiting upstream, and the app downloads its backend from the maintained [thwonp/nscb_rust](https://github.com/thwonp/nscb_rust) fork.
 
 ## Features
 

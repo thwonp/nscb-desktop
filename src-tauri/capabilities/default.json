@@ -45,6 +45,7 @@
     {
       "identifier": "opener:allow-open-url",
       "allow": [
+        { "url": "https://github.com/thwonp/**" },
         { "url": "https://github.com/cxfcxf/**" }
       ]
     },

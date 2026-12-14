@@ -129,7 +129,7 @@ export async function getPlatform(): Promise<string> {
 export async function fetchLatestRelease(): Promise<ReleaseInfo | null> {
     try {
         const platform = await getPlatform();
-        const res = await fetch('https://api.github.com/repos/cxfcxf/nscb_rust/releases/latest');
+        const res = await fetch('https://api.github.com/repos/thwonp/nscb_rust/releases/latest');
         if (!res.ok) return null;
         const data = await res.json();
         const tag: string = data.tag_name ?? '';
@@ -173,7 +173,7 @@ export interface AppReleaseInfo {
 
 export async function fetchLatestAppRelease(): Promise<AppReleaseInfo | null> {
     try {
-        const res = await fetch('https://api.github.com/repos/cxfcxf/nscb-desktop/releases/latest');
+        const res = await fetch('https://api.github.com/repos/thwonp/nscb-desktop/releases/latest');
         if (!res.ok) return null;
         const data = await res.json();
         const tag: string = data.tag_name ?? '';
