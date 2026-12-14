@@ -97,6 +97,8 @@ const dictionaries: Record<Locale, Dict> = {
         'compress.startMessage': 'Starting compression...',
         'compress.optionsTitle': 'Compression Options',
         'compress.levelLabel': 'Compression Level',
+        'compress.blockLabel': 'Block Compression',
+        'compress.blockDesc': 'Emulators can load block-compressed files without decompressing them first; solid (off) is slightly smaller',
 
         // ---- 解压 ----
         'decompress.title': 'Decompress',
@@ -403,6 +405,8 @@ const dictionaries: Record<Locale, Dict> = {
         'compress.startMessage': '正在开始压缩...',
         'compress.optionsTitle': '压缩选项',
         'compress.levelLabel': '压缩等级',
+        'compress.blockLabel': '分块压缩',
+        'compress.blockDesc': '模拟器无需先解压即可直接加载分块压缩的文件；关闭时使用整体压缩，文件略小',
 
         // ---- 解压 ----
         'decompress.title': '解压',

@@ -47,6 +47,14 @@
 - **Linux**：WebKitGTK 4.1、libayatana-appindicator3
 - **macOS**：macOS 11.0+
 
+### macOS：提示"NSCB Desktop 已损坏，无法打开"
+
+应用没有使用 Apple 开发者 ID 签名，因此 macOS 会隔离下载的文件，并显示此提示，而不是常见的"无法验证开发者"提示。应用本身并未损坏。将其移到"应用程序"文件夹后，在终端中执行一次以下命令即可清除隔离标记：
+
+```bash
+xattr -rd com.apple.quarantine "/Applications/NSCB Desktop.app"
+```
+
 ## 使用方法
 
 1. 直接运行程序（独立便携 exe），或使用对应平台的安装包。
